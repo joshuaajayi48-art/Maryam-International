@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryam International School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'maryam': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        'gold': {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(8, 47, 73, 0.95) 0%, rgba(12, 74, 110, 0.9) 50%, rgba(14, 165, 233, 0.85) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #fbbf24;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+        
+        .page-transition {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+        .page-transition.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%);
+            color: white;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #0ea5e9, #f59e0b);
+            transform: translateX(-50%);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
+                    <div class="w-12 h-12 bg-gradient-to-br from-maryam-800 to-maryam-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        M
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl text-maryam-900 leading-tight">Maryam International</h1>
+                        <p class="text-xs text-maryam-600 font-medium tracking-wider uppercase">Excellence in Education</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-gray-700 hover:text-maryam-700 font-medium transition">Home</button>
+                    <button onclick="showPage('about')" class="nav-link text-gray-700 hover:text-maryam-700 font-medium transition">About</button>
+                    <button onclick="showPage('academics')" class="nav-link text-gray-700 hover:text-maryam-700 font-medium transition">Academics</button>
+                    <button onclick="showPage('admissions')" class="nav-link text-gray-700 hover:text-maryam-700 font-medium transition">Admissions</button>
+                    <button onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-maryam-700 font-medium transition">Contact</button>
+                    <button onclick="showPage('admissions')" class="bg-gradient-to-r from-maryam-700 to-maryam-600 text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        Apply Now
+                    </button>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <button onclick="showPage('home')" class="block w-full text-left py-2 text-gray-700 font-medium">Home</button>
+                <button onclick="showPage('about')" class="block w-full text-left py-2 text-gray-700 font-medium">About</button>
+                <button onclick="showPage('academics')" class="block w-full text-left py-2 text-gray-700 font-medium">Academics</button>
+                <button onclick="showPage('admissions')" class="block w-full text-left py-2 text-gray-700 font-medium">Admissions</button>
+                <button onclick="showPage('contact')" class="block w-full text-left py-2 text-gray-700 font-medium">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="page-home" class="page-section">
+        
+        <!-- Section 1: Hero -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 hero-gradient"></div>
+            
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+                <div class="inline-block mb-6 px-4 py-2 glass rounded-full text-gold-400 font-medium text-sm tracking-wider uppercase animate-float">
+                    <i class="fas fa-star mr-2"></i> Est. 1995 • International Baccalaureate World School
+                </div>
+                <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6 leading-tight slide-in" style="animation-delay: 0.2s">
+                    Shaping Tomorrow's<br>
+                    <span class="text-gradient">Leaders Today</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto slide-in" style="animation-delay: 0.4s">
+                    Where academic excellence meets character development in a nurturing multicultural environment.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center slide-in" style="animation-delay: 0.6s">
+                    <button onclick="showPage('admissions')" class="bg-gold-500 hover:bg-gold-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all hover:scale-105 shadow-lg">
+                        Start Your Journey <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button onclick="showPage('about')" class="glass text-white hover:bg-white/20 px-8 py-4 rounded-full font-semibold text-lg transition-all">
+                        Explore Campus
+                    </button>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </div>
+        </section>
+
+        <!-- Section 2: Stats Counter -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center group cursor-pointer" onmouseenter="animateCounter('counter1', 28, 'Years')">
+                        <div class="text-5xl font-bold text-maryam-700 counter mb-2" id="counter1" data-target="28">0</div>
+                        <div class="text-gray-600 font-medium">Years of Excellence</div>
+                    </div>
+                    <div class="text-center group cursor-pointer" onmouseenter="animateCounter('counter2', 2500, '+')">
+                        <div class="text-5xl font-bold text-gold-500 counter mb-2" id="counter2" data-target="2500">0</div>
+                        <div class="text-gray-600 font-medium">Students Enrolled</div>
+                    </div>
+                    <div class="text-center group cursor-pointer" onmouseenter="animateCounter('counter3', 98, '%')">
+                        <div class="text-5xl font-bold text-maryam-700 counter mb-2" id="counter3" data-target="98">0</div>
+                        <div class="text-gray-600 font-medium">University Placement</div>
+                    </div>
+                    <div class="text-center group cursor-pointer" onmouseenter="animateCounter('counter4', 45, '+')">
+                        <div class="text-5xl font-bold text-gold-500 counter mb-2" id="counter4" data-target="45">0</div>
+                        <div class="text-gray-600 font-medium">Nationalities</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Programs Grid -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-maryam-900 mb-4">Academic Programs</h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">Comprehensive education pathways designed to unlock every student's potential.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group cursor-pointer" onclick="showPage('academics')">
+                        <div class="h-48 bg-gradient-to-br from-maryam-500 to-maryam-700 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-child text-6xl text-white/30 absolute transform group-hover:scale-125 transition-transform duration-500"></i>
+                            <i class="fas fa-child text-5xl text-white relative z-10"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display text-2xl font-bold text-maryam-900 mb-3">Early Years</h3>
+                            <p class="text-gray-600 mb-4">Nurturing curiosity and foundational skills for children ages 3-5 through play-based learning.</p>
+                            <span class="text-maryam-600 font-semibold group-hover:text-gold-500 transition">Learn More <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group cursor-pointer" onclick="showPage('academics')">
+                        <div class="h-48 bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-book-open text-6xl text-white/30 absolute transform group-hover:scale-125 transition-transform duration-500"></i>
+                            <i class="fas fa-book-open text-5xl text-white relative z-10"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display text-2xl font-bold text-maryam-900 mb-3">Primary School</h3>
+                            <p class="text-gray-600 mb-4">Building strong academic foundations and critical thinking skills for students ages 6-11.</p>
+                            <span class="text-maryam-600 font-semibold group-hover:text-gold-500 transition">Learn More <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group cursor-pointer" onclick="showPage('academics')">
+                        <div class="h-48 bg-gradient-to-br from-maryam-800 to-maryam-950 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-graduation-cap text-6xl text-white/30 absolute transform group-hover:scale-125 transition-transform duration-500"></i>
+                            <i class="fas fa-graduation-cap text-5xl text-white relative z-10"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display text-2xl font-bold text-maryam-900 mb-3">Secondary & IB</h3>
+                            <p class="text-gray-600 mb-4">Preparing future leaders with rigorous academics, IB Diploma, and university preparation.</p>
+                            <span class="text-maryam-600 font-semibold group-hover:text-gold-500 transition">Learn More <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Why Choose Us -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-maryam-900 mb-6">Why Maryam International?</h2>
+                        <p class="text-gray-600 text-lg mb-8">We believe education transcends textbooks. Our holistic approach cultivates intellectual growth, emotional intelligence, and global citizenship.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 group-hover:bg-maryam-700 group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-globe text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900 mb-1">Global Perspective</h4>
+                                    <p class="text-gray-600">Multicultural environment with students from 45+ countries fostering international mindedness.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 bg-gold-100 rounded-xl flex items-center justify-center text-gold-600 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-flask text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900 mb-1">Innovation Labs</h4>
+                                    <p class="text-gray-600">State-of-the-art STEM facilities, robotics labs, and digital arts studios.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 group-hover:bg-maryam-700 group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-heart text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900 mb-1">Pastoral Care</h4>
+                                    <p class="text-gray-600">Dedicated wellbeing programs ensuring every child feels valued and supported.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-maryam-500 to-gold-500 rounded-3xl opacity-20 blur-2xl"></div>
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl max-w-xs">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <div class="flex text-gold-400">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 italic">"Maryam International transformed my daughter's confidence and academic trajectory."</p>
+                            <p class="text-maryam-700 font-semibold mt-2">— Sarah M., Parent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: News & Events Marquee -->
+        <section class="py-16 bg-maryam-900 text-white overflow-hidden">
+            <div class="mb-8 text-center">
+                <h3 class="font-display text-3xl font-bold">Latest News & Events</h3>
+            </div>
+            <div class="marquee-container">
+                <div class="marquee-content space-x-8">
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-trophy text-gold-400 mr-3"></i> Regional Science Fair Champions 2024
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-music text-gold-400 mr-3"></i> Annual Spring Concert — May 15th
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-award text-gold-400 mr-3"></i> IB Diploma Results: 98% Pass Rate
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-leaf text-gold-400 mr-3"></i> Campus Sustainability Initiative Launch
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-users text-gold-400 mr-3"></i> International Cultural Day — June 1st
+                    </span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-trophy text-gold-400 mr-3"></i> Regional Science Fair Champions 2024
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-music text-gold-400 mr-3"></i> Annual Spring Concert — May 15th
+                    </span>
+                    <span class="inline-flex items-center px-6 py-3 bg-white/10 rounded-full">
+                        <i class="fas fa-award text-gold-400 mr-3"></i> IB Diploma Results: 98% Pass Rate
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Testimonials -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display text-4xl font-bold text-center text-maryam-900 mb-12">Community Voices</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8" id="testimonialGrid">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="w-14 h-14 rounded-full object-cover mr-4" alt="Parent">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Amira Hassan</h4>
+                                <p class="text-sm text-gray-500">Parent, Grade 8</p>
+                            </div>
+                        </div>
+                        <div class="text-gold-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic">"The teachers genuinely care about each student's growth. My son has flourished both academically and socially."</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="w-14 h-14 rounded-full object-cover mr-4" alt="Alumni">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Omar Farouk</h4>
+                                <p class="text-sm text-gray-500">Alumni, Class of 2020</p>
+                            </div>
+                        </div>
+                        <div class="text-gold-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic">"The IB program prepared me exceptionally well for university. I'm now studying Engineering at MIT."</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="w-14 h-14 rounded-full object-cover mr-4" alt="Teacher">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Dr. Emily Chen</h4>
+                                <p class="text-sm text-gray-500">Science Department Head</p>
+                            </div>
+                        </div>
+                        <div class="text-gold-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic">"Working here allows me to inspire young minds with cutting-edge science in world-class facilities."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Campus Gallery Preview -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="font-display text-4xl font-bold text-maryam-900 mb-2">Campus Life</h2>
+                        <p class="text-gray-600">A glimpse into our vibrant community</p>
+                    </div>
+                    <button onclick="showPage('about')" class="hidden md:block text-maryam-700 font-semibold hover:text-gold-500 transition">
+                        View Full Gallery <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="gallery-item rounded-xl overflow-hidden row-span-2">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover min-h-[300px]" alt="Campus">
+                    </div>
+                    <div class="gallery-item rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-48 object-cover" alt="Library">
+                    </div>
+                    <div class="gallery-item rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-48 object-cover" alt="Sports">
+                    </div>
+                    <div class="gallery-item rounded-xl overflow-hidden row-span-2">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover min-h-[300px]" alt="Classroom">
+                    </div>
+                    <div class="gallery-item rounded-xl overflow-hidden col-span-2">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="Science Lab">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Call to Action -->
+        <section class="py-24 bg-gradient-to-br from-maryam-800 to-maryam-950 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 left-0 w-96 h-96 bg-gold-400 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-maryam-400 rounded-full blur-3xl"></div>
+            </div>
+            <div class="relative max-w-4xl mx-auto text-center px-4">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">Begin Your Journey With Us</h2>
+                <p class="text-xl text-gray-300 mb-10">Join a community where every student is empowered to achieve extraordinary things. Applications for 2024-2025 are now open.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('admissions')" class="bg-gold-500 hover:bg-gold-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-xl">
+                        Apply for Admission
+                    </button>
+                    <button onclick="showPage('contact')" class="border-2 border-white/30 text-white hover:bg-white/10 px-10 py-4 rounded-full font-bold text-lg transition-all">
+                        Schedule a Tour
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div id="page-about" class="page-section hidden">
+        <!-- Hero -->
+        <section class="relative h-[60vh] flex items-center justify-center bg-gradient-to-br from-maryam-800 to-maryam-950">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+            <div class="relative text-center px-4">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-4">Our Story</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Nearly three decades of educational excellence and innovation.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Mission & Vision -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <div class="bg-maryam-50 p-10 rounded-3xl border-l-4 border-maryam-600">
+                        <div class="w-16 h-16 bg-maryam-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-6">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold text-maryam-900 mb-4">Our Mission</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed">To provide a world-class education that nurtures intellectual curiosity, fosters emotional intelligence, and develops responsible global citizens who contribute positively to society.</p>
+                    </div>
+                    
+                    <div class="bg-gold-50 p-10 rounded-3xl border-l-4 border-gold-500">
+                        <div class="w-16 h-16 bg-gold-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-6">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold text-maryam-900 mb-4">Our Vision</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed">To be the leading international school in the region, recognized for academic excellence, innovative teaching, and graduates who lead with compassion and integrity in a rapidly changing world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Timeline History -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display text-4xl font-bold text-center text-maryam-900 mb-16">Our Journey</h2>
+                
+                <div class="relative">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="relative mb-12 md:w-1/2 md:ml-auto md:pl-12">
+                        <div class="absolute left-0 md:-left-3 top-0 w-6 h-6 bg-maryam-600 rounded-full border-4 border-white shadow-lg transform -translate-x-1/2 md:translate-x-0"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-md ml-8 md:ml-0">
+                            <span class="text-gold-500 font-bold text-sm">1995</span>
+                            <h4 class="font-bold text-xl text-gray-900 mt-1">Foundation</h4>
+                            <p class="text-gray-600 mt-2">Maryam International School founded with 120 students and a vision for quality education.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative mb-12 md:w-1/2 md:mr-auto md:pr-12 md:text-right">
+                        <div class="absolute left-0 md:left-auto md:-right-3 top-0 w-6 h-6 bg-maryam-600 rounded-full border-4 border-white shadow-lg transform -translate-x-1/2 md:translate-x-0"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-md ml-8 md:ml-0">
+                            <span class="text-gold-500 font-bold text-sm">2005</span>
+                            <h4 class="font-bold text-xl text-gray-900 mt-1">IB Authorization</h4>
+                            <p class="text-gray-600 mt-2">Became an authorized International Baccalaureate World School, offering the Diploma Programme.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative mb-12 md:w-1/2 md:ml-auto md:pl-12">
+                        <div class="absolute left-0 md:-left-3 top-0 w-6 h-6 bg-maryam-600 rounded-full border-4 border-white shadow-lg transform -translate-x-1/2 md:translate-x-0"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-md ml-8 md:ml-0">
+                            <span class="text-gold-500 font-bold text-sm">2015</span>
+                            <h4 class="font-bold text-xl text-gray-900 mt-1">Campus Expansion</h4>
+                            <p class="text-gray-600 mt-2">Opened new state-of-the-art science wing, performing arts center, and Olympic-sized swimming pool.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative md:w-1/2 md:mr-auto md:pr-12 md:text-right">
+                        <div class="absolute left-0 md:left-auto md:-right-3 top-0 w-6 h-6 bg-gold-500 rounded-full border-4 border-white shadow-lg transform -translate-x-1/2 md:translate-x-0"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-md ml-8 md:ml-0 border-2 border-gold-200">
+                            <span class="text-gold-500 font-bold text-sm">2024</span>
+                            <h4 class="font-bold text-xl text-gray-900 mt-1">Today & Beyond</h4>
+                            <p class="text-gray-600 mt-2">2,500+ students, 98% university placement rate, and recognized as a top-tier international school globally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Team -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display text-4xl font-bold text-center text-maryam-900 mb-12">Leadership Team</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center group">
+                        <div class="relative mb-6 inline-block">
+                            <div class="absolute inset-0 bg-gradient-to-br from-maryam-500 to-gold-500 rounded-full blur opacity-20 group-hover:opacity-40 transition"></div>
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="relative w-40 h-40 rounded-full object-cover border-4 border-white shadow-xl mx-auto" alt="Principal">
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-gray-900">Dr. James Morrison</h3>
+                        <p class="text-maryam-600 font-medium mb-2">School Principal</p>
+                        <p class="text-gray-600 text-sm max-w-xs mx-auto">25 years in international education, former IB examiner, PhD in Educational Leadership.</p>
+                    </div>
+                    
+                    <div class="text-center group">
+                        <div class="relative mb-6 inline-block">
+                            <div class="absolute inset-0 bg-gradient-to-br from-maryam-500 to-gold-500 rounded-full blur opacity-20 group-hover:opacity-40 transition"></div>
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="relative w-40 h-40 rounded-full object-cover border-4 border-white shadow-xl mx-auto" alt="VP">
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-gray-900">Prof. Aisha Rahman</h3>
+                        <p class="text-maryam-600 font-medium mb-2">Vice Principal, Academics</p>
+                        <p class="text-gray-600 text-sm max-w-xs mx-auto">Curriculum development specialist, champion of inquiry-based learning approaches.</p>
+                    </div>
+                    
+                    <div class="text-center group">
+                        <div class="relative mb-6 inline-block">
+                            <div class="absolute inset-0 bg-gradient-to-br from-maryam-500 to-gold-500 rounded-full blur opacity-20 group-hover:opacity-40 transition"></div>
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="relative w-40 h-40 rounded-full object-cover border-4 border-white shadow-xl mx-auto" alt="Head of Pastoral">
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-gray-900">Mark Thompson</h3>
+                        <p class="text-maryam-600 font-medium mb-2">Head of Pastoral Care</p>
+                        <p class="text-gray-600 text-sm max-w-xs mx-auto">Dedicated to student wellbeing, certified counselor, and mindfulness practitioner.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ACADEMICS PAGE ==================== -->
+    <div id="page-academics" class="page-section hidden">
+        <section class="relative h-[60vh] flex items-center justify-center bg-gradient-to-br from-maryam-800 to-maryam-950">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+            <div class="relative text-center px-4">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-4">Academic Excellence</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Rigorous curriculum, innovative teaching, and outstanding results.</p>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Tabs -->
+                <div class="flex justify-center mb-12 space-x-2 md:space-x-4">
+                    <button onclick="switchTab('early')" id="tab-early" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all bg-gray-100 text-gray-700 hover:bg-gray-200">Early Years</button>
+                    <button onclick="switchTab('primary')" id="tab-primary" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all bg-gray-100 text-gray-700 hover:bg-gray-200">Primary</button>
+                    <button onclick="switchTab('secondary')" id="tab-secondary" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all tab-active shadow-lg">Secondary & IB</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="content-early" class="tab-content hidden">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="font-display text-3xl font-bold text-maryam-900 mb-4">Early Years Programme (Ages 3-5)</h3>
+                            <p class="text-gray-600 mb-6">Our play-based curriculum fosters natural curiosity and builds foundational skills in a nurturing environment.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Reggio Emilia inspired approach</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Bilingual immersion (English/Arabic)</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Indoor and outdoor learning spaces</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Specialist music and art programs</li>
+                            </ul>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-xl" alt="Early Years">
+                    </div>
+                </div>
+
+                <div id="content-primary" class="tab-content hidden">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="font-display text-3xl font-bold text-maryam-900 mb-4">Primary Programme (Ages 6-11)</h3>
+                            <p class="text-gray-600 mb-6">Building strong academic foundations while encouraging creativity and critical thinking.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Inquiry-based IPC curriculum</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> STEM integration from Grade 1</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Digital literacy programs</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> Extensive co-curricular activities</li>
+                            </ul>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-xl" alt="Primary">
+                    </div>
+                </div>
+
+                <div id="content-secondary" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="font-display text-3xl font-bold text-maryam-900 mb-4">Secondary & IB Diploma (Ages 12-18)</h3>
+                            <p class="text-gray-600 mb-6">Preparing students for top universities worldwide with rigorous academics and holistic development.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> IGCSE and IB Diploma Programme</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> 98% university placement rate</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> University counseling from Grade 9</li>
+                                <li class="flex items-center text-gray-700"><i class="fas fa-check-circle text-maryam-500 mr-3"></i> CAS and leadership programs</li>
+                            </ul>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-xl" alt="Secondary">
+                    </div>
+                </div>
+
+                <!-- Results Table -->
+                <div class="mt-20">
+                    <h3 class="font-display text-3xl font-bold text-center text-maryam-900 mb-8">Academic Results 2024</h3>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-maryam-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Examination</th>
+                                    <th class="px-6 py-4 text-center">Pass Rate</th>
+                                    <th class="px-6 py-4 text-center">Top Grades</th>
+                                    <th class="px-6 py-4 text-center">World Average</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-6 py-4 font-semibold">IB Diploma</td>
+                                    <td class="px-6 py-4 text-center text-green-600 font-bold">98%</td>
+                                    <td class="px-6 py-4 text-center">42% scored 40+ points</td>
+                                    <td class="px-6 py-4 text-center text-gray-500">82%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-6 py-4 font-semibold">IGCSE</td>
+                                    <td class="px-6 py-4 text-center text-green-600 font-bold">96%</td>
+                                    <td class="px-6 py-4 text-center">65% A*-A grades</td>
+                                    <td class="px-6 py-4 text-center text-gray-500">73%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-6 py-4 font-semibold">SAT Average</td>
+                                    <td class="px-6 py-4 text-center text-green-600 font-bold">1380</td>
+                                    <td class="px-6 py-4 text-center">Top 10% nationally</td>
+                                    <td class="px-6 py-4 text-center text-gray-500">1050</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ADMISSIONS PAGE ==================== -->
+    <div id="page-admissions" class="page-section hidden">
+        <section class="relative h-[60vh] flex items-center justify-center bg-gradient-to-br from-maryam-800 to-maryam-950">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+            <div class="relative text-center px-4">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-4">Admissions</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Join our diverse community of learners. Applications open year-round.</p>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Process Steps -->
+                    <div class="lg:col-span-2">
+                        <h2 class="font-display text-3xl font-bold text-maryam-900 mb-8">Application Process</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:bg-maryam-50 transition cursor-pointer group">
+                                <div class="w-12 h-12 bg-maryam-600 text-white rounded-full flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">1</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-gray-900 mb-2">Inquiry & Campus Tour</h4>
+                                    <p class="text-gray-600">Schedule a personalized campus visit to experience our facilities and meet our admissions team.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:bg-maryam-50 transition cursor-pointer group">
+                                <div class="w-12 h-12 bg-maryam-600 text-white rounded-full flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">2</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-gray-900 mb-2">Online Application</h4>
+                                    <p class="text-gray-600">Complete the application form and submit required documents including previous school records.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:bg-maryam-50 transition cursor-pointer group">
+                                <div class="w-12 h-12 bg-maryam-600 text-white rounded-full flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">3</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-gray-900 mb-2">Assessment & Interview</h4>
+                                    <p class="text-gray-600">Age-appropriate assessments and family interview to ensure the right fit for your child.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:bg-maryam-50 transition cursor-pointer group">
+                                <div class="w-12 h-12 bg-gold-500 text-white rounded-full flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">4</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-gray-900 mb-2">Enrollment</h4>
+                                    <p class="text-gray-600">Receive your acceptance letter and complete enrollment to secure your child's place.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fees Card -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-gradient-to-br from-maryam-800 to-maryam-900 rounded-2xl p-8 text-white sticky top-24">
+                            <h3 class="font-display text-2xl font-bold mb-6">Tuition Fees 2024-25</h3>
+                            <div class="space-y-4 mb-8">
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span>Early Years</span>
+                                    <span class="font-bold text-gold-400">$8,500/year</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span>Primary (G1-5)</span>
+                                    <span class="font-bold text-gold-400">$12,000/year</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span>Middle (G6-8)</span>
+                                    <span class="font-bold text-gold-400">$14,500/year</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span>Secondary (G9-12)</span>
+                                    <span class="font-bold text-gold-400">$18,000/year</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-6">Sibling discounts and merit scholarships available. Payment plans offered.</p>
+                            <button onclick="showPage('contact')" class="w-full bg-gold-500 hover:bg-gold-600 text-white py-3 rounded-full font-bold transition hover:scale-105">
+                                Request Fee Schedule
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div id="page-contact" class="page-section hidden">
+        <section class="relative h-[60vh] flex items-center justify-center bg-gradient-to-br from-maryam-800 to-maryam-950">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+            <div class="relative text-center px-4">
+                <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-4">Get in Touch</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">We'd love to hear from you. Visit us, call us, or send a message.</p>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <!-- Contact Info -->
+                    <div>
+                        <h2 class="font-display text-3xl font-bold text-maryam-900 mb-8">Contact Information</h2>
+                        
+                        <div class="space-y-6 mb-10">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Campus Address</h4>
+                                    <p class="text-gray-600">123 Education Boulevard, Knowledge District<br>Dubai, United Arab Emirates</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 flex-shrink-0">
+                                    <i class="fas fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Phone</h4>
+                                    <p class="text-gray-600">+971 4 123 4567<br>+971 4 123 4568</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 flex-shrink-0">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Email</h4>
+                                    <p class="text-gray-600">admissions@maryamintl.edu<br>info@maryamintl.edu</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-maryam-100 rounded-xl flex items-center justify-center text-maryam-700 flex-shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Office Hours</h4>
+                                    <p class="text-gray-600">Sunday - Thursday: 7:30 AM - 4:00 PM<br>Saturday: 9:00 AM - 12:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-maryam-800 text-white rounded-full flex items-center justify-center hover:bg-gold-500 transition"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-12 h-12 bg-maryam-800 text-white rounded-full flex items-center justify-center hover:bg-gold-500 transition"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-12 h-12 bg-maryam-800 text-white rounded-full flex items-center justify-center hover:bg-gold-500 transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-12 h-12 bg-maryam-800 text-white rounded-full flex items-center justify-center hover:bg-gold-500 transition"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-gray-50 p-8 md:p-10 rounded-2xl">
+                        <h3 class="font-display text-2xl font-bold text-maryam-900 mb-6">Send us a Message</h3>
+                        <form onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-maryam-500 focus:ring-2 focus:ring-maryam-200 outline-none transition" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-maryam-500 focus:ring-2 focus:ring-maryam-200 outline-none transition" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-maryam-500 focus:ring-2 focus:ring-maryam-200 outline-none transition" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Interested In</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-maryam-500 focus:ring-2 focus:ring-maryam-200 outline-none transition">
+                                    <option>General Inquiry</option>
+                                    <option>Admission Application</option>
+                                    <option>Campus Tour</option>
+                                    <option>Employment</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-maryam-500 focus:ring-2 focus:ring-maryam-200 outline-none transition resize-none" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-maryam-700 to-maryam-600 text-white py-4 rounded-lg font-bold text-lg hover:shadow-lg hover:scale-[1.02] transition-all">
+                                Send Message <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                        <div id="formSuccess" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg text-center">
+                            <i class="fas fa-check-circle mr-2"></i> Thank you! We'll be in touch shortly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Placeholder -->
+        <section class="h-96 bg-gray-200 relative">
+            <div class="absolute inset-0 flex items-center justify-center bg-maryam-100">
+                <div class="text-center">
+                    <i class="fas fa-map-marked-alt text-6xl text-maryam-400 mb-4"></i>
+                    <p class="text-maryam-800 font-semibold text-lg">Interactive Map Integration</p>
+                    <p class="text-maryam-600">123 Education Boulevard, Dubai, UAE</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-maryam-950 text-gray-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-maryam-600 to-maryam-800 rounded-lg flex items-center justify-center text-white font-bold">M</div>
+                        <div>
+                            <h3 class="font-display font-bold text-white">Maryam International</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-4">Empowering students to become compassionate, innovative leaders since 1995.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-400 transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="showPage('about')" class="hover:text-gold-400 transition">About Us</button></li>
+                        <li><button onclick="showPage('academics')" class="hover:text-gold-400 transition">Academics</button></li>
+                        <li><button onclick="showPage('admissions')" class="hover:text-gold-400 transition">Admissions</button></li>
+                        <li><button onclick="showPage('contact')" class="hover:text-gold-400 transition">Contact</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Programs</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="switchTab('early'); showPage('academics')" class="hover:text-gold-400 transition">Early Years</button></li>
+                        <li><button onclick="switchTab('primary'); showPage('academics')" class="hover:text-gold-400 transition">Primary School</button></li>
+                        <li><button onclick="switchTab('secondary'); showPage('academics')" class="hover:text-gold-400 transition">Secondary & IB</button></li>
+                        <li><a href="#" class="hover:text-gold-400 transition">Summer Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                    <p class="text-sm mb-4">Subscribe for school updates and events.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-maryam-900 border border-maryam-800 rounded-l-lg px-4 py-2 text-sm w-full focus:outline-none focus:border-gold-500">
+                        <button class="bg-gold-500 hover:bg-gold-600 text-white px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-maryam-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p> 2024 Maryam International School. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(`page-${pageName}`);
+            selectedPage.classList.remove('hidden');
+            
+            // Trigger animation
+            setTimeout(() => {
+                selectedPage.classList.add('active');
+            }, 50);
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update navbar active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-maryam-700');
+            });
+            event?.target?.classList?.add('text-maryam-700');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Counter Animation
+        function animateCounter(id, target, suffix = '') {
+            const element = document.getElementById(id);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 30);
+        }
+
+        // Intersection Observer for counters
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const id = counter.id;
+                        let suffix = '';
+                        if (id === 'counter2' || id === 'counter4') suffix = '+';
+                        if (id === 'counter3') suffix = '%';
+                        if (id === 'counter1') suffix = '';
+                        animateCounter(id, target, suffix);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const statsSection = document.querySelector('.py-20.bg-white');
+            if (statsSection) observer.observe(statsSection);
+            
+            // Initialize home page
+            document.getElementById('page-home').classList.add('active');
+        });
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show selected content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active', 'shadow-lg');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('tab-active', 'shadow-lg');
+            activeBtn.classList.remove('bg-gray-100', 'text-gray-700');
+        }
+
+        // Form Handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const successMsg = document.getElementById('formSuccess');
+            
+            // Simulate submission
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                form.reset();
+                successMsg.classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
